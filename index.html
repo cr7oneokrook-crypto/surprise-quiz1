@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎁 SPECIAL SURPRISE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#080812,#18102a);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;display:flex;justify-content:center;align-items:center}.wrap{width:min(92vw,520px);padding:28px 0}.screen{display:none;text-align:center;animation:fade .4s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:24px;padding:25px;box-shadow:0 18px 50px #0008}h1{font-size:42px;margin:0 0 10px}.sub{opacity:.75;margin-bottom:28px}.qnum{font-size:13px;opacity:.6;margin-bottom:9px}.question{font-size:19px;font-weight:700;line-height:1.6;margin-bottom:16px}.progress{height:5px;background:#292936;border-radius:99px;margin-bottom:22px;overflow:hidden}.bar{height:100%;background:#fff}.input{width:100%;padding:15px;border-radius:14px;border:1px solid #555;background:#11131c;color:#fff;font-size:18px;outline:0}.input:focus{border-color:#fff}button{margin-top:14px;border:0;border-radius:999px;padding:15px 30px;font-size:17px;font-weight:700;background:#fff;color:#111;cursor:pointer}.error{height:25px;color:#ff8c9b;font-size:14px;margin-top:8px}.gift{font-size:72px}.big{font-size:30px;font-weight:800;margin:8px 0 24px}.videoBox video{width:100%;max-height:75vh;border-radius:18px;background:#000;display:block}.hint{font-size:13px;opacity:.6;margin-top:10px}.bonusIcon{font-size:60px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="start" class="screen active"><div class="card"><h1>🎬 START</h1><p class="sub">2人の思い出をたどっていこう。</p><button onclick="show('q1')">START</button></div></section>
+<section id="q1" class="screen"></section><section id="q2" class="screen"></section><section id="q3" class="screen"></section><section id="q4" class="screen"></section><section id="q5" class="screen"></section>
+<section id="gift" class="screen"><div class="card"><div class="gift">🎁</div><div class="big">プレゼント！</div><button onclick="show('open')">▶ OPEN</button></div></section>
+<section id="open" class="screen"><div class="card"><div class="big">🎵 SPECIAL MOVIE</div><button onclick="playLyrics()">▶ PLAY</button></div></section>
+<section id="lyrics" class="screen"><div class="videoBox"><video id="lyricsVideo" playsinline controls preload="metadata"><source src="lyrics.mp4" type="video/mp4"></video></div><div class="hint">動画を最後まで見ると BONUS STAGE が開きます。</div></section>
+<section id="bonus" class="screen"><div class="card"><div class="bonusIcon">🔥</div><div class="qnum">BONUS STAGE</div><div class="question">これから付き合っていくうえで<br>一番大事にしてほしいことは？</div><input id="bonusInput" class="input" autocomplete="off" placeholder="答えを入力"><div id="bonusError" class="error"></div><button onclick="checkBonus()">UNLOCK</button></div></section>
+<section id="final" class="screen"><div class="card"><div class="big">💌 FINAL UNLOCKED</div><button onclick="playLetter()">▶ 手紙動画を見る</button></div></section>
+<section id="letter" class="screen"><div class="videoBox"><video id="letterVideo" playsinline controls preload="metadata"><source src="letter.mp4" type="video/mp4"></video></div></section>
+</div>
+<script>
+const qs=[
+["2人が初めて出会った日は？",["9月14日","9月14","9/14","9-14"]],
+["彼女が初めて作ってくれた料理は？",["オムライス"]],
+["2人が初めて行った居酒屋は？",["南風","なんぷう"]],
+["僕が作ったオムライスに書かれていた文字は？",["GG","gg"]],
+["2人が初めてお揃いにしたものは？",["adidasジャージ","adidas ジャージ","Adidasジャージ","Adidas ジャージ","アディダスジャージ","アディダス ジャージ"]]
+];
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,"").replace(/　/g,"").replace(/[！!。．.,，]/g,"")}
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0)}
+qs.forEach((q,i)=>{let n=i+1;document.getElementById("q"+n).innerHTML=`<div class="card"><div class="progress"><div class="bar" style="width:${n*20}%"></div></div><div class="qnum">QUESTION ${n} / 5</div><div class="question">${q[0]}</div><input id="a${n}" class="input" autocomplete="off" placeholder="答えを入力"><div id="e${n}" class="error"></div><button onclick="check(${n})">NEXT</button></div>`});
+function check(n){let v=norm(document.getElementById("a"+n).value),e=document.getElementById("e"+n);if(qs[n-1][1].some(a=>norm(a)===v)){e.textContent="";show(n===5?"gift":"q"+(n+1))}else e.textContent="もう一回思い出してみて…🥺"}
+function playLyrics(){show("lyrics");let v=document.getElementById("lyricsVideo");v.currentTime=0;v.play().catch(()=>{})}
+document.getElementById("lyricsVideo").addEventListener("ended",()=>show("bonus"));
+function checkBonus(){let e=document.getElementById("bonusError");if(norm(document.getElementById("bonusInput").value)==="変わらないこと"){e.textContent="";show("final")}else e.textContent="大事なこと、もう一度考えてみて…"}
+function playLetter(){show("letter");let v=document.getElementById("letterVideo");v.currentTime=0;v.play().catch(()=>{})}
+</script>
+</body>
+</html>
